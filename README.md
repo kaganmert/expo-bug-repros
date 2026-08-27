@@ -37,20 +37,22 @@ Tips learned the hard way:
 
 ## Video proof with Argent
 
-[Argent](https://github.com/software-mansion/argent) is installed at the repo
-root as a committable devDependency (`npm install` here sets it up; the MCP
-config in `.mcp.json` runs the local copy — the bare `argent` command is not
-on PATH). It lets the coding agent drive iOS simulators and Android
-emulators directly: boot a device, build and launch the repro, perform the
+[Argent](https://github.com/software-mansion/argent) lives in a separate
+sibling workspace (`../argent-workbench/`, not part of this repo) so the
+repros here stay minimal. It lets the coding agent drive iOS simulators and
+Android emulators directly: boot a device, launch the repro, perform the
 failing interaction, and capture screenshots or a screen recording.
 
 Typical flow for a report:
 
-1. `npm install` at the repo root (once).
-2. In your AI assistant, ask it to boot the target emulator, run the repro
-   app, and **record the screen while performing the crashing interaction**.
-3. Attach the recording to the GitHub issue next to the stack trace — video
-   proof plus a runnable repro makes validation trivial for maintainers.
+1. Open your AI assistant in `../argent-workbench/` (its `.mcp.json`
+   registers the Argent MCP server) and ask it to boot the target emulator,
+   run the repro app, and **record the screen while performing the crashing
+   interaction**.
+2. Copy the recording into the repro's `proof/` folder (see
+   `expo-modules-core-worklet-r8-nosuchfielderror/proof/` for an example).
+3. Attach it to the GitHub issue next to the stack trace — video proof plus
+   a runnable repro makes validation trivial for maintainers.
 
 ## Repros
 

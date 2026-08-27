@@ -36,9 +36,10 @@ npx expo run:android           # add --variant release for minified-release-only
 
 <!-- For Android crashes: `adb logcat -b crash`. For a control case, mention
 the configuration where the bug does NOT reproduce (e.g. debug build).
-Video proof: Argent is installed at the repo root — ask your assistant to
-boot the emulator, perform the failing interaction, and record the screen;
-attach the recording to the issue. -->
+Video proof: Argent lives in the sibling ../argent-workbench/ workspace —
+ask your assistant there to boot the emulator, perform the failing
+interaction, and record the screen; save the clip under proof/ and attach it
+to the issue. -->
 
 ## The repro in one file
 
