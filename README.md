@@ -35,6 +35,23 @@ Tips learned the hard way:
 - Always confirm the control case (debug build / other platform) so the
   report can state exactly which configuration is broken.
 
+## Video proof with Argent
+
+[Argent](https://github.com/software-mansion/argent) is installed at the repo
+root as a committable devDependency (`npm install` here sets it up; the MCP
+config in `.mcp.json` runs the local copy — the bare `argent` command is not
+on PATH). It lets the coding agent drive iOS simulators and Android
+emulators directly: boot a device, build and launch the repro, perform the
+failing interaction, and capture screenshots or a screen recording.
+
+Typical flow for a report:
+
+1. `npm install` at the repo root (once).
+2. In your AI assistant, ask it to boot the target emulator, run the repro
+   app, and **record the screen while performing the crashing interaction**.
+3. Attach the recording to the GitHub issue next to the stack trace — video
+   proof plus a runnable repro makes validation trivial for maintainers.
+
 ## Repros
 
 | Folder | Bug | Status |

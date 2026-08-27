@@ -1,0 +1,9 @@
+{
+  "name": "expo-bug-repros",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal reproducible examples for Expo SDK bugs; Argent lives here so any repro can be driven/recorded on a simulator",
+  "devDependencies": {
+    "@swmansion/argent": "^0.22.1"
+  }
+}
