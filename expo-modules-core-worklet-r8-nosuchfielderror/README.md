@@ -11,6 +11,7 @@ misattribute to specific devices. Debug builds work fine.
 - **Environment:** release builds with `enableMinifyInReleaseBuilds: true` (the standard production configuration)
 - **Status:** unreported upstream as of 2026-08-27; unfixed on `main` (SDK 58 line)
 - **Reproduced:** 2026-08-27 with this project on a Galaxy S10e (Android 12) emulator — first keystroke in the release build crashes with the stack trace below; the debug build types fine
+- **Video proof:** [`proof/crash-first-keystroke.mp4`](./proof/crash-first-keystroke.mp4) — recorded with [Argent](https://github.com/software-mansion/argent) (tap the field, type `1`, the app dies to the launcher on the first keystroke)
 
 ## Steps to reproduce
 
