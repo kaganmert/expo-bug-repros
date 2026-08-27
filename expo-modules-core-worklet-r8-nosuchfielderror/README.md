@@ -10,6 +10,7 @@ misattribute to specific devices. Debug builds work fine.
 - **Platform:** Android only
 - **Environment:** release builds with `enableMinifyInReleaseBuilds: true` (the standard production configuration)
 - **Status:** unreported upstream as of 2026-08-27; unfixed on `main` (SDK 58 line)
+- **Reproduced:** 2026-08-27 with this project on a Galaxy S10e (Android 12) emulator — first keystroke in the release build crashes with the stack trace below; the debug build types fine
 
 ## Steps to reproduce
 
@@ -67,9 +68,10 @@ Executing that worklet is what resolves `WorkletNativeRuntime.mHybridData`
 from native code — and what crashes when R8 has stripped the field.
 
 [`app.json`](./app.json) enables minification via `expo-build-properties`
-(`android.enableMinifyInReleaseBuilds: true`), and
-[`babel.config.js`](./babel.config.js) adds `react-native-worklets/plugin` so
-the `'worklet'` directive compiles into a serializable worklet.
+(`android.enableMinifyInReleaseBuilds: true`). No custom Babel config is
+needed: with `react-native-worklets` installed, `babel-preset-expo`
+automatically adds `react-native-worklets/plugin`, so the `'worklet'`
+directive compiles into a serializable worklet.
 
 ## Root cause
 
